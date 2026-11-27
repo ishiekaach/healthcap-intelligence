@@ -28,9 +28,9 @@ The core Python package is intended to be reusable for other sectors and asset c
 - Present results through a Streamlit research dashboard.
 - Run automated tests and code-quality checks in GitHub Actions.
 
-## Current scope
+## Current implementation
 
-The first development milestone establishes project configuration, logging, typed data validation, and tested quantitative primitives. External API integrations and the dashboard will be added in subsequent milestones.
+The initial package includes environment configuration, centralized logging, FRED and market-price clients, time-series validation and alignment, return and risk calculations, correlation analysis, and OLS regression with optional heteroskedasticity/autocorrelation-consistent (HAC) inference.
 
 No private-company financial values are fabricated or inferred. Healthcare company data will be sourced, attributed, and reviewed separately. Missing values remain missing unless a documented method justifies treatment.
 
@@ -46,13 +46,13 @@ python -m venv .venv
 source .venv/bin/activate  # Windows: .venv\Scripts\activate
 
 python -m pip install --upgrade pip
-pip install -e ".[dev]"
+pip install -e ".[dev,analytics]"
 
 cp .env.example .env
 pytest
 ```
 
-A FRED API key is optional for the initial local tests. To retrieve FRED data, add your key to `.env`:
+A FRED API key is optional for local unit tests. To retrieve FRED data, add your key to `.env`:
 
 ```dotenv
 HEALTHCAP_FRED_API_KEY=your_key_here
@@ -64,7 +64,7 @@ Never commit API keys, credentials, or private research data.
 
 ```text
 src/healthcap/
-├── analytics/       # Reusable quantitative calculations
+├── analytics/       # Returns, risk, correlations, econometric models
 ├── data/            # External data clients and validation
 ├── processing/      # Cleaning and time-series alignment
 ├── config.py        # Typed application settings
