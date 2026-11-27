@@ -58,6 +58,11 @@ def run_ols(
         raise ValueError("maxlags must be non-negative.")
 
     dependent_name = dependent.name or "dependent"
+    if dependent_name in independent.columns:
+        raise DataValidationError(
+            "The dependent variable name must differ from predictor names."
+        )
+
     combined = pd.concat(
         [dependent.rename(dependent_name), independent],
         axis=1,
@@ -65,27 +70,28 @@ def run_ols(
     )
     combined = combined.replace([np.inf, -np.inf], np.nan).dropna()
 
-    if add_intercept:
-        parameter_count = independent.shape[1] + 1
-    else:
-        parameter_count = independent.shape[1]
+    parameter_count = independent.shape[1] + int(add_intercept)
     if len(combined) <= parameter_count:
         raise DataValidationError(
             "Regression requires more complete observations than parameters."
         )
+    if covariance_type == "HAC" and maxlags >= len(combined):
+        raise ValueError("HAC maxlags must be smaller than the sample size.")
 
     try:
         import statsmodels.api as sm
     except ImportError as exc:
         raise ImportError(
-            "Regression requires the analytics extra: "
-            "pip install -e '.[analytics]'."
+            "Regression requires the analytics extra: pip install -e '.[analytics]'."
         ) from exc
 
     y = combined[dependent_name]
     x = combined[independent.columns]
     if add_intercept:
         x = sm.add_constant(x, has_constant="add")
+
+    if not all(pd.api.types.is_numeric_dtype(x[column]) for column in x.columns):
+        raise DataValidationError("All independent variables must be numeric.")
 
     model = sm.OLS(y, x)
     if covariance_type == "HAC":
