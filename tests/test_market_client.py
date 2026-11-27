@@ -12,9 +12,7 @@ def test_market_client_extracts_adjusted_close_prices(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     dates = pd.date_range("2024-01-02", periods=2, freq="B")
-    columns = pd.MultiIndex.from_tuples(
-        [("Close", "SPY"), ("Close", "XLV")]
-    )
+    columns = pd.MultiIndex.from_tuples([("Close", "SPY"), ("Close", "XLV")])
     provider_data = pd.DataFrame(
         [[470.0, 130.0], [475.0, 132.0]],
         index=dates,
