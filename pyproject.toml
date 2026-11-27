@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "A reproducible quantitative research platform for macroeconomic, market, and healthcare-sector analysis."
 readme = "README.md"
 requires-python = ">=3.11"
-license = { text = "MIT" }
+license = "MIT"
 authors = [{ name = "HealthCap Intelligence contributors" }]
 dependencies = [
     "numpy>=1.26",
