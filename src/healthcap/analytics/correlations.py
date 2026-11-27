@@ -34,7 +34,11 @@ def rolling_correlation(
         [left.rename("left"), right.rename("right")],
         axis=1,
     )
-    return aligned["left"].rolling(
-        window=window,
-        min_periods=required,
-    ).corr(aligned["right"])
+    return (
+        aligned["left"]
+        .rolling(
+            window=window,
+            min_periods=required,
+        )
+        .corr(aligned["right"])
+    )
