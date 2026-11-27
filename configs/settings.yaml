@@ -1,0 +1,19 @@
+project:
+  name: HealthCap Intelligence
+  timezone: UTC
+
+data:
+  default_start_date: "2015-01-01"
+  market_interval: "1d"
+  fred_observation_frequency: "m"
+
+research:
+  benchmark_ticker: "SPY"
+  healthcare_tickers:
+    - "XLV"
+    - "XBI"
+    - "IHI"
+  annualization_days: 252
+
+logging:
+  level: "INFO"
