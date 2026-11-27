@@ -11,9 +11,7 @@ import requests
 from healthcap.exceptions import DataProviderError
 
 LOGGER = logging.getLogger(__name__)
-FRED_OBSERVATIONS_URL = (
-    "https://api.stlouisfed.org/fred/series/observations"
-)
+FRED_OBSERVATIONS_URL = "https://api.stlouisfed.org/fred/series/observations"
 
 
 class FredClient:
@@ -90,10 +88,11 @@ class FredClient:
 
         try:
             dates = pd.to_datetime(frame["date"], errors="raise")
+            # Use np.nan rather than pd.NA so the result has a native float dtype.
             values = pd.to_numeric(
-                frame["value"].replace(".", pd.NA),
+                frame["value"].replace(".", float("nan")),
                 errors="coerce",
-            )
+            ).astype("float64")
         except (KeyError, ValueError, TypeError) as exc:
             raise DataProviderError(
                 f"FRED returned an invalid observation schema for {series_id!r}."
@@ -112,4 +111,4 @@ class FredClient:
             len(result),
             series_id,
         )
-        return result.astype("float64")
+        return result
