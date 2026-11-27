@@ -33,7 +33,7 @@ def benchmark_adjusted_event_study(
     """
     if window_before < 0 or window_after < 0:
         raise ValueError("Event-window lengths must be non-negative.")
-    if not event_dates:
+    if len(event_dates) == 0:
         raise DataValidationError("At least one event date is required.")
     if not isinstance(asset_returns.index, pd.DatetimeIndex):
         raise DataValidationError("asset_returns must have a DatetimeIndex.")
@@ -84,9 +84,9 @@ def benchmark_adjusted_event_study(
         event_window["abnormal_return"] = (
             event_window["asset_return"] - event_window["benchmark_return"]
         )
-        event_window["cumulative_abnormal_return"] = (
-            event_window["abnormal_return"].cumsum()
-        )
+        event_window["cumulative_abnormal_return"] = event_window[
+            "abnormal_return"
+        ].cumsum()
         event_window["event_date"] = event_date
         event_window["event_trading_date"] = trading_date
         event_window["relative_day"] = range(
