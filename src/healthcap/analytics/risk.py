@@ -20,12 +20,13 @@ def annualized_volatility(
     if min_observations < 2:
         raise ValueError("min_observations must be at least 2.")
 
-    volatility = returns.std(ddof=1, skipna=True) * periods_per_year**0.5
-    counts = returns.count()
-    volatility = volatility.where(counts >= min_observations)
     if isinstance(returns, pd.Series):
-        return float(volatility) if pd.notna(volatility) else float("nan")
-    return volatility
+        if returns.count() < min_observations:
+            return float("nan")
+        return float(returns.std(ddof=1) * periods_per_year**0.5)
+
+    volatility = returns.std(ddof=1, skipna=True) * periods_per_year**0.5
+    return volatility.where(returns.count() >= min_observations)
 
 
 def maximum_drawdown(prices: pd.Series) -> float:
