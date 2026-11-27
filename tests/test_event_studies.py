@@ -25,7 +25,13 @@ def test_event_study_calculates_abnormal_and_cumulative_returns() -> None:
     assert len(result) == 5
     assert result["abnormal_return"].eq(0.01).all()
     assert result["cumulative_abnormal_return"].iloc[-1] == pytest.approx(0.05)
-    assert result["relative_day"].tolist() == [-2, -1, 0, 1, 2]
+    assert result.index.get_level_values("relative_day").tolist() == [
+        -2,
+        -1,
+        0,
+        1,
+        2,
+    ]
 
 
 def test_weekend_event_maps_to_next_trading_session() -> None:
