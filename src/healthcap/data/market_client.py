@@ -60,9 +60,7 @@ class MarketDataClient:
                 )
             prices = downloaded["Close"].copy()
         elif "Close" in downloaded.columns:
-            prices = downloaded[["Close"]].rename(
-                columns={"Close": normalized[0]}
-            )
+            prices = downloaded[["Close"]].rename(columns={"Close": normalized[0]})
         else:
             raise DataProviderError(
                 "Market data response did not contain a Close column."
