@@ -9,5 +9,5 @@ class DataProviderError(HealthCapError):
     """Raised when an external data provider cannot return usable data."""
 
 
-class DataValidationError(HealthCapError):
+class DataValidationError(HealthCapError, ValueError):
     """Raised when input data violates an expected schema or constraint."""
